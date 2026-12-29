@@ -75,8 +75,7 @@ To support Android TV, you must declare that a touchscreen is not required and s
 ## 📡 API Reference
 
 This project parses data from the following endpoints:
-- **Source:** [SpaceX-API (GitHub)](https://github.com/r-spacex/SpaceX-API)
-- **Documentation:** [Postman Docs](https://docs.spacexdata.com/?version=latest)
+- **space-json-sample (GitHub):** [https://github.com/NicosNicolaou16/space-json-sample])
 
 ## 📚 Resources & Tutorials
 
