@@ -8,9 +8,9 @@ import androidx.room.Transaction
  * One to One relationship Dao
  * */
 @Dao
-interface ShipAndPositionDao {
+interface GalaxyAndBlackHoleDao {
 
     @Transaction
-    @Query("SELECT * FROM BlackHoleModel")
-    fun getShipAndPosition(): MutableList<GalaxyAndBlackHoleModel>
+    @Query("SELECT * FROM GalaxiesModel")
+    suspend fun getGalaxyAndBlackHole(): MutableList<GalaxyAndBlackHoleModel>
 }
