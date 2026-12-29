@@ -33,7 +33,7 @@
 #-keep class com.google.gson.stream.** { *; }
 
 # Application classes that will be serialized/deserialized over Gson
--keep class com.nick.sampleandroidtvapp.room_database.ships.** { <fields>; }
+-keep class com.nicos.sampleandroidtvapp.room_database.galaxies.** { *; }
 
 # Prevent proguard from stripping interface information from TypeAdapter, TypeAdapterFactory,
 # JsonSerializer, JsonDeserializer instances (so they can be used in @JsonAdapter)
@@ -113,7 +113,7 @@
 -dontwarn org.openjsse.net.ssl.OpenJSSE
 
 # Extra Proguard Rules
--keep class com.nick.sampleandroidtvapp.utils.ship_service.** { *; }
+-keep class com.nicos.sampleandroidtvapp.domain.remote.galaxies_service.** { *; }ice.** { *; }
 -keep class kotlin.coroutines.Continuation
 
 -dontwarn org.conscrypt.ConscryptHostnameVerifier
