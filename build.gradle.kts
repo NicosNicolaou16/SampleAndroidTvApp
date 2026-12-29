@@ -4,5 +4,5 @@ plugins {
     id("com.android.library") version "9.5.3" apply false
     id("org.jetbrains.kotlin.android") version "2.5.0" apply false
     id("com.google.dagger.hilt.android") version "2.61" apply false
-    id("com.google.devtools.ksp") version "2.3.6" apply false
+    id("com.google.devtools.ksp") version "2.3.15" apply false
 }
