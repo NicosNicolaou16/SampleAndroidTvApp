@@ -11,7 +11,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomToolbar(title: Int) {
     CenterAlignedTopAppBar(
@@ -25,13 +24,16 @@ fun CustomToolbar(title: Int) {
                 )
             )
         },
-        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = Color.DarkGray
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = Color.DarkGray,
+            scrolledContainerColor = Color.Unspecified,
+            navigationIconContentColor = Color.Unspecified,
+            titleContentColor = Color.Unspecified,
+            actionIconContentColor = Color.Unspecified
         )
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomToolbar(title: String) {
     CenterAlignedTopAppBar(
@@ -45,8 +47,12 @@ fun CustomToolbar(title: String) {
                 )
             )
         },
-        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = Color.DarkGray
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = Color.DarkGray,
+            scrolledContainerColor = Color.Unspecified,
+            navigationIconContentColor = Color.Unspecified,
+            titleContentColor = Color.Unspecified,
+            actionIconContentColor = Color.Unspecified
         )
     )
 }
