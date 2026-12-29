@@ -5,10 +5,10 @@ import androidx.room.Query
 import com.nicos.sampleandroidtvapp.room_database.init_database.BaseDao
 
 @Dao
-interface PositionDao: BaseDao<BlackHoleModel, MutableList<BlackHoleModel>> {
+interface BlackHoleDao : BaseDao<BlackHoleModel, MutableList<BlackHoleModel>> {
 
-    @Query("SELECT * FROM positionmodel")
-    suspend fun getPosition(): BlackHoleModel
+    @Query("SELECT * FROM BlackHoleModel WHERE galaxyId=:galaxyId")
+    suspend fun getBlackHoleByGalaxyId(galaxyId: Long): BlackHoleModel?
 
     @Query("DELETE FROM BlackHoleModel")
     suspend fun deleteAll()
