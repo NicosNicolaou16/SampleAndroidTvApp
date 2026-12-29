@@ -7,11 +7,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.nicos.sampleandroidtvapp.compose.launcher_screen.LauncherScreen
-import com.nicos.sampleandroidtvapp.compose.ship_details_screen.SHIP_ID_KEY
-import com.nicos.sampleandroidtvapp.compose.ship_details_screen.ShipDetailsScreen
-import com.nicos.sampleandroidtvapp.compose.ships_screen.ShipsScreen
+import com.nicos.sampleandroidtvapp.compose.galaxy_details_screen.GALAXY_ID_KEY
+import com.nicos.sampleandroidtvapp.compose.galaxy_details_screen.GalaxyDetailsScreen
+import com.nicos.sampleandroidtvapp.compose.galaxies_screen.GalaxiesScreen
 import com.nicos.sampleandroidtvapp.utils.screen_routes.Screens
-import com.nicos.sampleandroidtvapp.utils.screen_routes.Screens.SHIP_DETAILS_SCREEN
+import com.nicos.sampleandroidtvapp.utils.screen_routes.Screens.GALAXY_DETAILS_SCREEN
 
 @Composable
 fun Navigation() {
@@ -23,16 +23,15 @@ fun Navigation() {
         composable(Screens.LAUNCHER_SCREEN) {
             LauncherScreen(navController = navController)
         }
-        composable(Screens.SHIPS_SCREEN) {
-            ShipsScreen(navController)
+        composable(Screens.GALAXIES_SCREEN) {
+            GalaxiesScreen(navController)
         }
-        composable("${SHIP_DETAILS_SCREEN}/{$SHIP_ID_KEY}", arguments = listOf(
-            navArgument(SHIP_ID_KEY) {
-                type = NavType.StringType
-                defaultValue = null
-                nullable = true
+        composable("${GALAXY_DETAILS_SCREEN}/{$GALAXY_ID_KEY}", arguments = listOf(
+            navArgument(GALAXY_ID_KEY) {
+                type = NavType.LongType
+                defaultValue = -1L
             })) {
-            ShipDetailsScreen(shipId = it.arguments?.getString(SHIP_ID_KEY, null)!!)
+            GalaxyDetailsScreen(galaxyId = it.arguments?.getLong(GALAXY_ID_KEY) ?: -1L)
         }
     }
 }
