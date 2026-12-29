@@ -18,23 +18,23 @@ import javax.inject.Inject
 class GalaxyDetailsViewModel @Inject constructor() :
     ViewModel() {
 
-    val shipDetails = MutableStateFlow<GalaxiesModel>(GalaxiesModel())
+    val galaxyDetails = MutableStateFlow<GalaxiesModel>(GalaxiesModel())
     internal val loading = MutableLiveData<Boolean>()
     internal val error = MutableLiveData<String>()
 
     @Inject
     internal lateinit var galaxyDetailsRepository: GalaxyDetailsRepository
 
-    fun queryShipById(id: String) = viewModelScope.launch(Dispatchers.Main) {
+    fun queryGalaxyById(id: Long) = viewModelScope.launch(Dispatchers.Main) {
         flow {
-            val galaxiesModel: GalaxiesModel? = galaxyDetailsRepository.queryShipById(id)
+            val galaxiesModel: GalaxiesModel? = galaxyDetailsRepository.queryGalaxyById(id)
             emit(galaxiesModel)
         }.flowOn(Dispatchers.Default)
             .catch { e ->
                 error.value = e.message.toString()
             }.collect {
                 if (it != null) {
-                    shipDetails.value = it
+                    galaxyDetails.value = it
                 }
             }
     }

@@ -6,7 +6,7 @@ import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
 data class GalaxiesDataModel(var galaxiesInnerListDataModelList: MutableList<GalaxiesInnerListDataModel>) {
 
     companion object {
-        fun createShipsDataModel(galaxiesModelList: MutableList<GalaxiesModel>): MutableList<GalaxiesDataModel> {
+        fun createGalaxiesDataModel(galaxiesModelList: MutableList<GalaxiesModel>): MutableList<GalaxiesDataModel> {
             return mutableListOf<GalaxiesDataModel>().apply {
                 (0 until 10).forEach { _ ->
                     val galaxiesInnerListDataModelList = mutableListOf<GalaxiesInnerListDataModel>()

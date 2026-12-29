@@ -4,11 +4,11 @@ import com.nicos.sampleandroidtvapp.room_database.init_database.MyRoomDatabase
 import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
 import javax.inject.Inject
 
-class GalaxyDetailsRepository  @Inject constructor(
+class GalaxyDetailsRepository @Inject constructor(
     private var myRoomDatabase: MyRoomDatabase
 ) {
 
-    suspend fun queryShipById(id: String): GalaxiesModel? {
-        return myRoomDatabase.shipDao().getShipById(id)
+    suspend fun queryGalaxyById(id: Long): GalaxiesModel? {
+        return myRoomDatabase.galaxiesDao().getGalaxyById(id)
     }
 }

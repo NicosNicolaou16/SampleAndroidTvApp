@@ -8,11 +8,7 @@ import com.nicos.sampleandroidtvapp.room_database.galaxies.BlackHoleModel
 import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesDao
 import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
 import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxyAndBlackHoleDao
-import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxyAndPlanetsDao
-import com.nicos.sampleandroidtvapp.room_database.galaxies.PlanetsDao
-import com.nicos.sampleandroidtvapp.room_database.galaxies.PlanetsModel
 import com.nicos.sampleandroidtvapp.room_database.type_converter.ConverterBlackHole
-import com.nicos.sampleandroidtvapp.room_database.type_converter.ConverterPlanets
 import javax.inject.Inject
 
 @Database(

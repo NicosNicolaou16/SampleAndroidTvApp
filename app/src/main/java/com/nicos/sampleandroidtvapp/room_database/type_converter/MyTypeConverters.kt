@@ -4,7 +4,6 @@ import androidx.room.TypeConverter
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.nicos.sampleandroidtvapp.room_database.galaxies.BlackHoleModel
-import com.nicos.sampleandroidtvapp.room_database.galaxies.PlanetsModel
 
 class ConverterBlackHole {
 
