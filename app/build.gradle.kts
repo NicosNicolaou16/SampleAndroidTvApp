@@ -11,6 +11,7 @@ android {
     namespace = "com.nicos.sampleandroidtvapp"
     compileSdk = 37
     buildToolsVersion = "37.0.0"
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.nicos.sampleandroidtvapp"
