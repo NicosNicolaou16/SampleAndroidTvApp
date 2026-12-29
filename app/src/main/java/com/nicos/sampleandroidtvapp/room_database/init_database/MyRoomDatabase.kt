@@ -3,24 +3,26 @@ package com.nicos.sampleandroidtvapp.room_database.init_database
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import com.nicos.sampleandroidtvapp.room_database.type_converter.ConverterPosition
-import com.nicos.sampleandroidtvapp.room_database.ships.PositionDao
-import com.nicos.sampleandroidtvapp.room_database.ships.PositionModel
-import com.nicos.sampleandroidtvapp.room_database.ships.ShipsDao
-import com.nicos.sampleandroidtvapp.room_database.ships.ShipsModel
+import com.nicos.sampleandroidtvapp.room_database.galaxies.BlackHoleDao
+import com.nicos.sampleandroidtvapp.room_database.galaxies.BlackHoleModel
+import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesDao
+import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
+import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxyAndBlackHoleDao
+import com.nicos.sampleandroidtvapp.room_database.type_converter.ConverterBlackHole
 import javax.inject.Inject
 
 @Database(
-    entities = [ShipsModel::class, PositionModel::class],
-    version = 1,
+    entities = [GalaxiesModel::class, BlackHoleModel::class],
+    version = 2,
     exportSchema = false
 )
 @TypeConverters(
-    ConverterPosition::class,
+    ConverterBlackHole::class,
 )
 abstract class MyRoomDatabase : RoomDatabase() {
-    abstract fun shipDao(): ShipsDao
-    abstract fun positionDao(): PositionDao
+    abstract fun galaxiesDao(): GalaxiesDao
+    abstract fun blackHoleDao(): BlackHoleDao
+    abstract fun galaxyAndBlackHoleDao(): GalaxyAndBlackHoleDao
 
     @Inject
     internal lateinit var myRoomDatabase: MyRoomDatabase

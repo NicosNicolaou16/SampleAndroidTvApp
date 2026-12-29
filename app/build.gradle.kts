@@ -4,18 +4,19 @@ plugins {
     id("com.android.application")
     id("com.google.devtools.ksp")
     id("dagger.hilt.android.plugin")
-    id("org.jetbrains.kotlin.plugin.compose") version "2.3.20"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
 }
 
 android {
     namespace = "com.nicos.sampleandroidtvapp"
-    compileSdk = 36
-    buildToolsVersion = "36.0.0"
+    compileSdk = 37
+    buildToolsVersion = "37.0.0"
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.nicos.sampleandroidtvapp"
         minSdk = 29
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
@@ -60,7 +61,7 @@ android {
 }
 kotlin {
     compilerOptions {
-        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_3
+        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_5
         jvmTarget = JvmTarget.fromTarget("21")
         freeCompilerArgs = listOf("-Xannotation-default-target=param-property")
     }
@@ -68,22 +69,22 @@ kotlin {
 composeCompiler {
     reportsDestination = layout.buildDirectory.dir("compose_compiler")
 }
-val coreKtxVersion by extra("1.16.0")
-val lifeCycleAndLiveDataCompilerAndViewModelKTXVersion by extra("2.10.0")
-val activityVersion by extra("1.13.0")
+val coreKtxVersion by extra("1.20.0")
+val lifeCycleAndLiveDataCompilerAndViewModelKTXVersion by extra("2.11.1")
+val activityVersion by extra("1.13.1")
 val retrofitVersion by extra("3.0.0")
 val okHttpVersion by extra("5.1.0")
-val roomVersion by extra("2.8.4")
-val coroutineVersion by extra("1.10.2")
-val hiltVersion by extra("2.59.2")
+val roomVersion by extra("2.8.5")
+val coroutineVersion by extra("1.11.0")
+val hiltVersion by extra("2.61")
 val hiltCompilerVersion by extra("1.2.0")
-val materialDesignVersion by extra("1.13.0")
+val materialDesignVersion by extra("1.14.0")
 val coilVersion by extra("2.7.0")
 val swipeRefreshLayoutVersion by extra("1.2.0")
-val tvComposeFoundationVersion by extra("1.0.0-beta01")
-val tvComposeVersion by extra("1.0.1")
+val tvComposeFoundationVersion by extra("1.0.0")
+val tvComposeVersion by extra("1.1.0")
 val composeNavigationVersion by extra("2.9.3")
-val composeHiltNavigationVersion by extra("1.3.0")
+val composeHiltNavigationVersion by extra("1.4.0")
 val composeVersion by extra("1.8.3")
 val composeMaterialVersion by extra("1.8.3")
 
@@ -96,7 +97,8 @@ dependencies {
     //noinspection LifecycleAnnotationProcessorWithJava8
     ksp("androidx.lifecycle:lifecycle-compiler:$lifeCycleAndLiveDataCompilerAndViewModelKTXVersion")
     implementation("androidx.activity:activity-compose:$activityVersion")
-    implementation(platform("androidx.compose:compose-bom:2026.03.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
+    implementation("androidx.hilt:hilt-lifecycle-viewmodel-compose:1.4.0")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
@@ -134,7 +136,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
-    androidTestImplementation(platform("androidx.compose:compose-bom:2026.03.00"))
+    androidTestImplementation(platform("androidx.compose:compose-bom:2026.12.00"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")

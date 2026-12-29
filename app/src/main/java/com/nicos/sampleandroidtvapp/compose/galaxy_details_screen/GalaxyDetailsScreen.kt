@@ -1,4 +1,4 @@
-package com.nicos.sampleandroidtvapp.compose.ship_details_screen
+package com.nicos.sampleandroidtvapp.compose.galaxy_details_screen
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,51 +23,51 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil.compose.AsyncImage
 import coil.request.CachePolicy
 import coil.request.ImageRequest
 import coil.size.Scale
 import com.nicos.sampleandroidtvapp.R
-import com.nicos.sampleandroidtvapp.room_database.ships.ShipsModel
+import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
 import com.nicos.sampleandroidtvapp.compose.generic_compose_views.ShowDialog
 import com.nicos.sampleandroidtvapp.compose.generic_compose_views.StartDefaultLoader
 import com.nicos.sampleandroidtvapp.utils.extensions.getProgressDrawable
 import kotlinx.coroutines.Dispatchers
 
-const val SHIP_ID_KEY = "ship_id_key"
+const val GALAXY_ID_KEY = "galaxy_id_key"
 
 @Composable
-internal fun ShipDetailsScreen(
-    shipId: String,
-    shipDetailsViewModel: ShipDetailsViewModel = hiltViewModel()
+internal fun GalaxyDetailsScreen(
+    galaxyId: Long,
+    galaxyDetailsViewModel: GalaxyDetailsViewModel = hiltViewModel()
 ) {
-    shipDetailsViewModel.queryShipById(shipId)
-    val shipData = shipDetailsViewModel.shipDetails.collectAsState().value
+    galaxyDetailsViewModel.queryGalaxyById(galaxyId)
+    val galaxyData = galaxyDetailsViewModel.galaxyDetails.collectAsState().value
     val snackBarHostState = remember { SnackbarHostState() }
     Scaffold(
         snackbarHost = {
             SnackbarHost(hostState = snackBarHostState)
         },
         content = { paddingValue ->
-            val isLoading = shipDetailsViewModel.loading.observeAsState(initial = false).value
+            val isLoading = galaxyDetailsViewModel.loading.observeAsState(initial = false).value
             if (isLoading) StartDefaultLoader()
-            val error = shipDetailsViewModel.error.observeAsState(initial = null).value
+            val error = galaxyDetailsViewModel.error.observeAsState(initial = null).value
             if (error != null) ShowDialog(title = error, message = "")
-            ShipDetailsView(shipData, paddingValue)
+            GalaxyDetailsView(galaxyData, paddingValue)
         })
 }
 
 @Composable
-private fun ShipDetailsView(
-    shipData: ShipsModel,
+private fun GalaxyDetailsView(
+    galaxyData: GalaxiesModel,
     paddingValues: PaddingValues
 ) {
     val context = LocalContext.current
     Box(contentAlignment = Alignment.BottomCenter) {
         AsyncImage(
             model = ImageRequest.Builder(context = context).apply {
-                data(shipData.image)
+                data(galaxyData.image)
                 scale(Scale.FILL)
                 placeholder(getProgressDrawable(context))
                 error(R.drawable.ic_baseline_image_24)
@@ -85,7 +85,7 @@ private fun ShipDetailsView(
             modifier = Modifier.padding(bottom = 50.dp)
         ) {
             Text(
-                text = shipData.ship_name ?: "",
+                text = galaxyData.name ?: "",
                 style = TextStyle(
                     fontSize = 25.sp,
                     textAlign = TextAlign.Center,
@@ -94,7 +94,7 @@ private fun ShipDetailsView(
                 color = Color.White,
             )
             Text(
-                text = shipData.ship_type ?: "",
+                text = galaxyData.type ?: "",
                 style = TextStyle(
                     fontSize = 25.sp,
                     textAlign = TextAlign.Center,

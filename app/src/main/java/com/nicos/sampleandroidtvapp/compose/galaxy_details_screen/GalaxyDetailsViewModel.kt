@@ -1,10 +1,10 @@
-package com.nicos.sampleandroidtvapp.compose.ship_details_screen
+package com.nicos.sampleandroidtvapp.compose.galaxy_details_screen
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nicos.sampleandroidtvapp.room_database.ships.ShipsModel
-import com.nicos.sampleandroidtvapp.data.repositories.ship_details_repository.ShipDetailsRepository
+import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
+import com.nicos.sampleandroidtvapp.data.repositories.galaxy_details_repository.GalaxyDetailsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,26 +15,26 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class ShipDetailsViewModel @Inject constructor() :
+class GalaxyDetailsViewModel @Inject constructor() :
     ViewModel() {
 
-    val shipDetails = MutableStateFlow<ShipsModel>(ShipsModel())
+    val galaxyDetails = MutableStateFlow<GalaxiesModel>(GalaxiesModel())
     internal val loading = MutableLiveData<Boolean>()
     internal val error = MutableLiveData<String>()
 
     @Inject
-    internal lateinit var shipDetailsRepository: ShipDetailsRepository
+    internal lateinit var galaxyDetailsRepository: GalaxyDetailsRepository
 
-    fun queryShipById(id: String) = viewModelScope.launch(Dispatchers.Main) {
+    fun queryGalaxyById(id: Long) = viewModelScope.launch(Dispatchers.Main) {
         flow {
-            val shipsModel: ShipsModel? = shipDetailsRepository.queryShipById(id)
-            emit(shipsModel)
+            val galaxiesModel: GalaxiesModel? = galaxyDetailsRepository.queryGalaxyById(id)
+            emit(galaxiesModel)
         }.flowOn(Dispatchers.Default)
             .catch { e ->
                 error.value = e.message.toString()
             }.collect {
                 if (it != null) {
-                    shipDetails.value = it
+                    galaxyDetails.value = it
                 }
             }
     }

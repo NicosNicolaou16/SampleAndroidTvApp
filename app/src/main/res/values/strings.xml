@@ -3,7 +3,7 @@
     <string name="something_went_wrong">Something went wrong</string>
     <string name="something_went_wrong_with_server">something_went_wrong with server</string>
     <string name="check_your_internet_connection">check your internet connection</string>
-    <string name="list_of_ships">List of Ships</string>
+    <string name="list_of_galaxies">List of Galaxies</string>
     <string name="error">Error</string>
     <string name="ok">OK</string>
 </resources>

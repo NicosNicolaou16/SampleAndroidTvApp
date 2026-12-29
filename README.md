@@ -13,7 +13,7 @@
 
 A modern test implementation for **Android TV OS** using **Jetpack Compose**. This project demonstrates how to handle leanback navigation, remote API integration, and local data persistence.
 
-<a title="simulator_image"><img src="Screenshot_20231119_124940.png" height="300" width="500"></a>
+<a title="simulator_image"><img src="Screenshot_20261230_014420.png" height="300" width="500"></a>
 
 > [!IMPORTANT]  
 > Check out the full setup guide here:  
@@ -66,16 +66,16 @@ To support Android TV, you must declare that a touchscreen is not required and s
 
 ## 🔧 Versioning
 
-- **Target SDK:** **36**
+- **Target SDK:** **37**
 - **Minimum SDK:** **29**
-- **Kotlin Version:** **2.3.20**
-- **Gradle Version:** **9.1.0**
+- **Kotlin Version:** **2.5.0**
+- **AGP Version:** **9.5.3**
+- **Gradle Version:** **9.9.4**
 
 ## 📡 API Reference
 
 This project parses data from the following endpoints:
-- **Source:** [SpaceX-API (GitHub)](https://github.com/r-spacex/SpaceX-API)
-- **Documentation:** [Postman Docs](https://docs.spacexdata.com/?version=latest)
+- **space-json-sample (GitHub):** [https://github.com/NicosNicolaou16/space-json-sample])
 
 ## 📚 Resources & Tutorials
 
