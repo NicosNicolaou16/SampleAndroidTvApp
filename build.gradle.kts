@@ -6,3 +6,9 @@ plugins {
     id("com.google.dagger.hilt.android") version "2.61" apply false
     id("com.google.devtools.ksp") version "2.3.15" apply false
 }
+
+subprojects {
+    configurations.configureEach {
+        resolutionStrategy.force("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
+    }
+}
