@@ -3,8 +3,8 @@ package com.nicos.sampleandroidtvapp.compose.ships_screen
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nicos.sampleandroidtvapp.data.ships_data_model.ShipsDataModel
-import com.nicos.sampleandroidtvapp.data.repositories.ships_repository.ShipsRepository
+import com.nicos.sampleandroidtvapp.data.galaxies_data_model.GalaxiesDataModel
+import com.nicos.sampleandroidtvapp.data.repositories.galaxies_repository.GalaxiesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,7 +17,7 @@ import javax.inject.Inject
 @HiltViewModel
 class ShipsViewModel @Inject constructor() : ViewModel() {
 
-    var shipsDataModelStateFlow = MutableStateFlow<MutableList<ShipsDataModel>>(mutableListOf())
+    var galaxiesDataModelStateFlow = MutableStateFlow<MutableList<GalaxiesDataModel>>(mutableListOf())
     val loading = MutableLiveData<Boolean>()
     val error = MutableLiveData<String>()
 
@@ -27,22 +27,22 @@ class ShipsViewModel @Inject constructor() : ViewModel() {
     }
 
     @Inject
-    internal lateinit var shipsRepository: ShipsRepository
+    internal lateinit var galaxiesRepository: GalaxiesRepository
 
     private fun requestForShipsData() = viewModelScope.launch(Dispatchers.Main) {
         loading.value = true
         flow {
             val shipsList =
-                shipsRepository.fetchShipsData() //get the data from the server
-            val shipsDataModel = ShipsDataModel.createShipsDataModel(shipsList)
-            emit(shipsDataModel)
+                galaxiesRepository.fetchShipsData() //get the data from the server
+            val galaxiesDataModel = GalaxiesDataModel.createShipsDataModel(shipsList)
+            emit(galaxiesDataModel)
         }.flowOn(Dispatchers.IO)
             .catch { e ->
                 loading.value = false
                 error.value = e.message.toString()
             }.collect {
                 loading.value = false
-                shipsDataModelStateFlow.value = it
+                galaxiesDataModelStateFlow.value = it
             }
     }
 
@@ -50,15 +50,15 @@ class ShipsViewModel @Inject constructor() : ViewModel() {
         loading.value = true
         flow {
             val shipsList =
-                shipsRepository.queryToGetAllShips() //get the data from the local database
-            emit(ShipsDataModel.createShipsDataModel(shipsList))
+                galaxiesRepository.queryToGetAllShips() //get the data from the local database
+            emit(GalaxiesDataModel.createShipsDataModel(shipsList))
         }.flowOn(Dispatchers.IO)
             .catch { e ->
                 loading.value = false
                 error.value = e.message.toString()
             }.collect {
                 loading.value = false
-                shipsDataModelStateFlow.value = it
+                galaxiesDataModelStateFlow.value = it
             }
     }
 }

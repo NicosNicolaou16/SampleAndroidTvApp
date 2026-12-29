@@ -4,7 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
-import com.nicos.sampleandroidtvapp.data.repositories.ship_details_repository.ShipDetailsRepository
+import com.nicos.sampleandroidtvapp.data.repositories.galaxy_details_repository.GalaxyDetailsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,11 +23,11 @@ class ShipDetailsViewModel @Inject constructor() :
     internal val error = MutableLiveData<String>()
 
     @Inject
-    internal lateinit var shipDetailsRepository: ShipDetailsRepository
+    internal lateinit var galaxyDetailsRepository: GalaxyDetailsRepository
 
     fun queryShipById(id: String) = viewModelScope.launch(Dispatchers.Main) {
         flow {
-            val galaxiesModel: GalaxiesModel? = shipDetailsRepository.queryShipById(id)
+            val galaxiesModel: GalaxiesModel? = galaxyDetailsRepository.queryShipById(id)
             emit(galaxiesModel)
         }.flowOn(Dispatchers.Default)
             .catch { e ->

@@ -1,10 +1,10 @@
-package com.nicos.sampleandroidtvapp.data.repositories.ship_details_repository
+package com.nicos.sampleandroidtvapp.data.repositories.galaxy_details_repository
 
 import com.nicos.sampleandroidtvapp.room_database.init_database.MyRoomDatabase
 import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
 import javax.inject.Inject
 
-class ShipDetailsRepository  @Inject constructor(
+class GalaxyDetailsRepository  @Inject constructor(
     private var myRoomDatabase: MyRoomDatabase
 ) {
 

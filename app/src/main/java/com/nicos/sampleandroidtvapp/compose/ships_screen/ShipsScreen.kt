@@ -56,7 +56,7 @@ import com.nicos.sampleandroidtvapp.R
 import com.nicos.sampleandroidtvapp.compose.generic_compose_views.CustomToolbar
 import com.nicos.sampleandroidtvapp.compose.generic_compose_views.ShowDialog
 import com.nicos.sampleandroidtvapp.compose.generic_compose_views.StartDefaultLoader
-import com.nicos.sampleandroidtvapp.data.ships_inner_list_data_model.ShipsInnerListDataModel
+import com.nicos.sampleandroidtvapp.data.galaxies_inner_list_data_model.GalaxiesInnerListDataModel
 import com.nicos.sampleandroidtvapp.utils.extensions.getProgressDrawable
 import com.nicos.sampleandroidtvapp.utils.screen_routes.Screens.SHIP_DETAILS_SCREEN
 import kotlinx.coroutines.Dispatchers
@@ -92,13 +92,13 @@ private fun ListOfShips(
     )
     val context = LocalContext.current
     val shipsDataModelList =
-        shipsViewModel.shipsDataModelStateFlow.collectAsState(initial = mutableListOf()).value
+        shipsViewModel.galaxiesDataModelStateFlow.collectAsState(initial = mutableListOf()).value
     var isSelectIndexes by rememberSaveable { mutableStateOf(Pair(0, 0)) }
     val focusRequesters = remember { mutableMapOf<Pair<Int, Int>, FocusRequester>() }
     LazyColumn(modifier = Modifier.padding(paddingValues)) {
         itemsIndexed(shipsDataModelList) { indexColumn, it ->
             RowItemList(
-                shipsInnerListDataModelList = it.shipsInnerListDataModelList,
+                galaxiesInnerListDataModelList = it.galaxiesInnerListDataModelList,
                 indexColumn = indexColumn,
                 isSelectIndexes = isSelectIndexes,
                 focusRequesters = focusRequesters,
@@ -118,19 +118,19 @@ private fun ListOfShips(
 
 @Composable
 fun RowItemList(
-    shipsInnerListDataModelList: MutableList<ShipsInnerListDataModel>,
+    galaxiesInnerListDataModelList: MutableList<GalaxiesInnerListDataModel>,
     indexColumn: Int,
     isSelectIndexes: Pair<Int, Int>,
     focusRequesters: MutableMap<Pair<Int, Int>, FocusRequester>,
     focusListener: (Int, Int) -> Unit,
-    selectedItemListener: (ShipsInnerListDataModel) -> Unit
+    selectedItemListener: (GalaxiesInnerListDataModel) -> Unit
 ) {
     LazyRow(
         horizontalArrangement = Arrangement.spacedBy(20.dp)
     ) {
-        itemsIndexed(shipsInnerListDataModelList) { index, shipsInnerListDataModel ->
+        itemsIndexed(galaxiesInnerListDataModelList) { index, shipsInnerListDataModel ->
             ShipItemCard(
-                shipsInnerListDataModel = shipsInnerListDataModel,
+                galaxiesInnerListDataModel = shipsInnerListDataModel,
                 indexRow = index,
                 indexColumn = indexColumn,
                 isSelectIndexes = isSelectIndexes,
@@ -144,13 +144,13 @@ fun RowItemList(
 
 @Composable
 fun ShipItemCard(
-    shipsInnerListDataModel: ShipsInnerListDataModel,
+    galaxiesInnerListDataModel: GalaxiesInnerListDataModel,
     indexColumn: Int,
     indexRow: Int,
     isSelectIndexes: Pair<Int, Int>,
     focusRequesters: MutableMap<Pair<Int, Int>, FocusRequester>,
     focusListener: (Int, Int) -> Unit,
-    selectedItemListener: (ShipsInnerListDataModel) -> Unit
+    selectedItemListener: (GalaxiesInnerListDataModel) -> Unit
 ) {
     val focusRequester = remember { FocusRequester() }
     focusRequesters[Pair(indexColumn, indexRow)] = focusRequester
@@ -167,7 +167,7 @@ fun ShipItemCard(
             }
             .focusable()
             .selectable(isSelected(isSelectIndexes, indexColumn, indexRow)) {
-                selectedItemListener(shipsInnerListDataModel)
+                selectedItemListener(galaxiesInnerListDataModel)
             }
             .border(
                 if (isSelected(isSelectIndexes, indexColumn, indexRow)) 7.dp else 0.dp,
@@ -188,7 +188,7 @@ fun ShipItemCard(
         ) {
             AsyncImage(
                 model = ImageRequest.Builder(context = context).apply {
-                    data(shipsInnerListDataModel.galaxiesModel.image)
+                    data(galaxiesInnerListDataModel.galaxiesModel.image)
                     scale(Scale.FIT)
                     placeholder(getProgressDrawable(context))
                     error(R.drawable.ic_baseline_image_24)
@@ -205,7 +205,7 @@ fun ShipItemCard(
                 modifier = Modifier.padding(bottom = 50.dp)
             ) {
                 Text(
-                    shipsInnerListDataModel.galaxiesModel.ship_name.toString(),
+                    galaxiesInnerListDataModel.galaxiesModel.ship_name.toString(),
                     style = TextStyle(
                         fontSize = 25.sp,
                         textAlign = TextAlign.Center,
@@ -214,7 +214,7 @@ fun ShipItemCard(
                     color = Color.Green,
                 )
                 Text(
-                    shipsInnerListDataModel.galaxiesModel.ship_type.toString(),
+                    galaxiesInnerListDataModel.galaxiesModel.ship_type.toString(),
                     style = TextStyle(
                         fontSize = 25.sp,
                         textAlign = TextAlign.Center,
