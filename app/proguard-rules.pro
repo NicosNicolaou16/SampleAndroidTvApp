@@ -113,7 +113,7 @@
 -dontwarn org.openjsse.net.ssl.OpenJSSE
 
 # Extra Proguard Rules
--keep class com.nicos.sampleandroidtvapp.domain.remote.galaxies_service.** { *; }ice.** { *; }
+-keep class com.nicos.sampleandroidtvapp.domain.remote.galaxies_service.** { *; }
 -keep class kotlin.coroutines.Continuation
 
 -dontwarn org.conscrypt.ConscryptHostnameVerifier
