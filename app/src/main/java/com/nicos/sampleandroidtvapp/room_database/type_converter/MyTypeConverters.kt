@@ -4,16 +4,16 @@ import androidx.room.TypeConverter
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.nicos.sampleandroidtvapp.room_database.galaxies.BlackHoleModel
+import com.nicos.sampleandroidtvapp.room_database.galaxies.PlanetsModel
 
-class ConverterPosition {
+class ConverterBlackHole {
 
     @TypeConverter
-    fun fromStringToPositions(value: String): BlackHoleModel? {
+    fun fromStringToBlackHole(value: String?): BlackHoleModel? {
         return Gson().fromJson(value, object : TypeToken<BlackHoleModel>() {}.type)
     }
 
     @TypeConverter
-    fun fromPositionToString(blackHoleModel: BlackHoleModel): String = Gson().toJson(blackHoleModel)
+    fun fromBlackHoleToString(blackHoleModel: BlackHoleModel?): String? =
+        Gson().toJson(blackHoleModel)
 }
-
-
