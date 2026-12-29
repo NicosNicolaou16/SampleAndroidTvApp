@@ -12,5 +12,5 @@ interface ShipAndPositionDao {
 
     @Transaction
     @Query("SELECT * FROM BlackHoleModel")
-    fun getShipAndPosition(): MutableList<ShipAndPositionModel>
+    fun getShipAndPosition(): MutableList<GalaxyAndBlackHoleModel>
 }
