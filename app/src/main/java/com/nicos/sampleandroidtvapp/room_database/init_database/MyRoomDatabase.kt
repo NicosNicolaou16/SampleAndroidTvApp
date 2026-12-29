@@ -5,13 +5,13 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.nicos.sampleandroidtvapp.room_database.type_converter.ConverterPosition
 import com.nicos.sampleandroidtvapp.room_database.galaxies.PositionDao
-import com.nicos.sampleandroidtvapp.room_database.galaxies.PositionModel
-import com.nicos.sampleandroidtvapp.room_database.galaxies.ShipsDao
+import com.nicos.sampleandroidtvapp.room_database.galaxies.BlackHoleModel
+import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesDao
 import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
 import javax.inject.Inject
 
 @Database(
-    entities = [GalaxiesModel::class, PositionModel::class],
+    entities = [GalaxiesModel::class, BlackHoleModel::class],
     version = 1,
     exportSchema = false
 )
@@ -19,7 +19,7 @@ import javax.inject.Inject
     ConverterPosition::class,
 )
 abstract class MyRoomDatabase : RoomDatabase() {
-    abstract fun shipDao(): ShipsDao
+    abstract fun shipDao(): GalaxiesDao
     abstract fun positionDao(): PositionDao
 
     @Inject

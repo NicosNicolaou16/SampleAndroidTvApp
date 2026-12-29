@@ -11,6 +11,6 @@ import androidx.room.Transaction
 interface ShipAndPositionDao {
 
     @Transaction
-    @Query("SELECT * FROM PositionModel")
+    @Query("SELECT * FROM BlackHoleModel")
     fun getShipAndPosition(): MutableList<ShipAndPositionModel>
 }

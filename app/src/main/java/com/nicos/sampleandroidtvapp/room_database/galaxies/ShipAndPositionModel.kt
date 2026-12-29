@@ -8,7 +8,7 @@ import androidx.room.Relation
  * */
 data class ShipAndPositionModel(
     @Embedded
-        var positionModel: PositionModel,
+        var blackHoleModel: BlackHoleModel,
     @Relation(
                 parentColumn = "position_id",
                 entityColumn = "positionId"
