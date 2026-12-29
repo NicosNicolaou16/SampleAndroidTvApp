@@ -1,4 +1,4 @@
-package com.nicos.sampleandroidtvapp.compose.ship_details_screen
+package com.nicos.sampleandroidtvapp.compose.galaxy_details_screen
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class ShipDetailsViewModel @Inject constructor() :
+class GalaxyDetailsViewModel @Inject constructor() :
     ViewModel() {
 
     val shipDetails = MutableStateFlow<GalaxiesModel>(GalaxiesModel())

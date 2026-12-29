@@ -1,4 +1,4 @@
-package com.nicos.sampleandroidtvapp.compose.ships_screen
+package com.nicos.sampleandroidtvapp.compose.galaxies_screen
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -15,26 +15,26 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class ShipsViewModel @Inject constructor() : ViewModel() {
+class GalaxiesViewModel @Inject constructor() : ViewModel() {
 
     var galaxiesDataModelStateFlow = MutableStateFlow<MutableList<GalaxiesDataModel>>(mutableListOf())
     val loading = MutableLiveData<Boolean>()
     val error = MutableLiveData<String>()
 
     init {
-        requestForShipsData()
+        requestForGalaxiesData()
         offline()
     }
 
     @Inject
     internal lateinit var galaxiesRepository: GalaxiesRepository
 
-    private fun requestForShipsData() = viewModelScope.launch(Dispatchers.Main) {
+    private fun requestForGalaxiesData() = viewModelScope.launch(Dispatchers.Main) {
         loading.value = true
         flow {
-            val shipsList =
-                galaxiesRepository.fetchShipsData() //get the data from the server
-            val galaxiesDataModel = GalaxiesDataModel.createShipsDataModel(shipsList)
+            val galaxiesList =
+                galaxiesRepository.fetchGalaxiesData() //get the data from the server
+            val galaxiesDataModel = GalaxiesDataModel.createGalaxiesDataModel(galaxiesList)
             emit(galaxiesDataModel)
         }.flowOn(Dispatchers.IO)
             .catch { e ->
@@ -49,9 +49,9 @@ class ShipsViewModel @Inject constructor() : ViewModel() {
     private fun offline() = viewModelScope.launch(Dispatchers.Main) {
         loading.value = true
         flow {
-            val shipsList =
-                galaxiesRepository.queryToGetAllShips() //get the data from the local database
-            emit(GalaxiesDataModel.createShipsDataModel(shipsList))
+            val galaxiesList =
+                galaxiesRepository.queryToGetAllGalaxies() //get the data from the local database
+            emit(GalaxiesDataModel.createGalaxiesDataModel(galaxiesList))
         }.flowOn(Dispatchers.IO)
             .catch { e ->
                 loading.value = false

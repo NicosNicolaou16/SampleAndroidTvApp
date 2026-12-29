@@ -1,4 +1,4 @@
-package com.nicos.sampleandroidtvapp.compose.ships_screen
+package com.nicos.sampleandroidtvapp.compose.galaxies_screen
 
 import android.widget.Toast
 import androidx.compose.foundation.border
@@ -58,11 +58,11 @@ import com.nicos.sampleandroidtvapp.compose.generic_compose_views.ShowDialog
 import com.nicos.sampleandroidtvapp.compose.generic_compose_views.StartDefaultLoader
 import com.nicos.sampleandroidtvapp.data.galaxies_inner_list_data_model.GalaxiesInnerListDataModel
 import com.nicos.sampleandroidtvapp.utils.extensions.getProgressDrawable
-import com.nicos.sampleandroidtvapp.utils.screen_routes.Screens.SHIP_DETAILS_SCREEN
+import com.nicos.sampleandroidtvapp.utils.screen_routes.Screens.GALAXY_DETAILS_SCREEN
 import kotlinx.coroutines.Dispatchers
 
 @Composable
-internal fun ShipsScreen(navController: NavController) {
+internal fun GalaxiesScreen(navController: NavController) {
     val snackBarHostState = remember { SnackbarHostState() }
     Scaffold(
         snackbarHost = {
@@ -70,45 +70,45 @@ internal fun ShipsScreen(navController: NavController) {
         },
         contentColor = Color.Black,
         topBar = {
-            CustomToolbar(R.string.list_of_ships)
+            CustomToolbar(R.string.list_of_galaxies)
         },
         content = { paddingValue ->
-            ListOfShips(navController = navController, paddingValues = paddingValue)
+            ListOfGalaxies(navController = navController, paddingValues = paddingValue)
         })
 }
 
 @Composable
-private fun ListOfShips(
+private fun ListOfGalaxies(
     navController: NavController,
     paddingValues: PaddingValues,
-    shipsViewModel: ShipsViewModel = hiltViewModel()
+    galaxiesViewModel: GalaxiesViewModel = hiltViewModel()
 ) {
-    val isLoading = shipsViewModel.loading.observeAsState(initial = false).value
+    val isLoading = galaxiesViewModel.loading.observeAsState(initial = false).value
     if (isLoading) StartDefaultLoader()
-    val error = shipsViewModel.error.observeAsState(initial = "").value
+    val error = galaxiesViewModel.error.observeAsState(initial = "").value
     if (error != null && error.isNotEmpty()) ShowDialog(
         title = stringResource(id = R.string.error),
         message = error
     )
     val context = LocalContext.current
-    val shipsDataModelList =
-        shipsViewModel.galaxiesDataModelStateFlow.collectAsState(initial = mutableListOf()).value
+    val galaxiesDataModelList =
+        galaxiesViewModel.galaxiesDataModelStateFlow.collectAsState(initial = mutableListOf()).value
     var isSelectIndexes by rememberSaveable { mutableStateOf(Pair(0, 0)) }
     val focusRequesters = remember { mutableMapOf<Pair<Int, Int>, FocusRequester>() }
     LazyColumn(modifier = Modifier.padding(paddingValues)) {
-        itemsIndexed(shipsDataModelList) { indexColumn, it ->
+        itemsIndexed(galaxiesDataModelList) { indexColumn, it ->
             RowItemList(
                 galaxiesInnerListDataModelList = it.galaxiesInnerListDataModelList,
                 indexColumn = indexColumn,
                 isSelectIndexes = isSelectIndexes,
                 focusRequesters = focusRequesters,
-                selectedItemListener = { selectedShipDataValue ->
+                selectedItemListener = { selectedGalaxyDataValue ->
                     Toast.makeText(
                         context,
-                        selectedShipDataValue.galaxiesModel.ship_name.toString(),
+                        selectedGalaxyDataValue.galaxiesModel.name.toString(),
                         Toast.LENGTH_SHORT
                     ).show()
-                    navController.navigate(SHIP_DETAILS_SCREEN + "/${selectedShipDataValue.galaxiesModel.ship_id}")
+                    navController.navigate(GALAXY_DETAILS_SCREEN + "/${selectedGalaxyDataValue.galaxiesModel.id}")
                 }, focusListener = { column, row ->
                     isSelectIndexes = Pair(column, row)
                 })
@@ -128,9 +128,9 @@ fun RowItemList(
     LazyRow(
         horizontalArrangement = Arrangement.spacedBy(20.dp)
     ) {
-        itemsIndexed(galaxiesInnerListDataModelList) { index, shipsInnerListDataModel ->
-            ShipItemCard(
-                galaxiesInnerListDataModel = shipsInnerListDataModel,
+        itemsIndexed(galaxiesInnerListDataModelList) { index, galaxiesInnerListDataModel ->
+            GalaxyItemCard(
+                galaxiesInnerListDataModel = galaxiesInnerListDataModel,
                 indexRow = index,
                 indexColumn = indexColumn,
                 isSelectIndexes = isSelectIndexes,
@@ -143,7 +143,7 @@ fun RowItemList(
 }
 
 @Composable
-fun ShipItemCard(
+fun GalaxyItemCard(
     galaxiesInnerListDataModel: GalaxiesInnerListDataModel,
     indexColumn: Int,
     indexRow: Int,
@@ -205,7 +205,7 @@ fun ShipItemCard(
                 modifier = Modifier.padding(bottom = 50.dp)
             ) {
                 Text(
-                    galaxiesInnerListDataModel.galaxiesModel.ship_name.toString(),
+                    galaxiesInnerListDataModel.galaxiesModel.name.toString(),
                     style = TextStyle(
                         fontSize = 25.sp,
                         textAlign = TextAlign.Center,
@@ -214,7 +214,7 @@ fun ShipItemCard(
                     color = Color.Green,
                 )
                 Text(
-                    galaxiesInnerListDataModel.galaxiesModel.ship_type.toString(),
+                    galaxiesInnerListDataModel.galaxiesModel.type.toString(),
                     style = TextStyle(
                         fontSize = 25.sp,
                         textAlign = TextAlign.Center,
