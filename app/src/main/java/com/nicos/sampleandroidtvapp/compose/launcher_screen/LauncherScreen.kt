@@ -16,14 +16,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.nicos.sampleandroidtvapp.R
 import com.nicos.sampleandroidtvapp.utils.screen_routes.Screens
-import com.nicos.sampleandroidtvapp.utils.screen_routes.Screens.SHIPS_SCREEN
+import com.nicos.sampleandroidtvapp.utils.screen_routes.Screens.GALAXIES_SCREEN
 import kotlinx.coroutines.delay
 
 @Composable
 fun LauncherScreen(navController: NavController) {
     LaunchedEffect(key1 = true) {
         delay(2000L)
-        navController.navigate(SHIPS_SCREEN) {
+        navController.navigate(GALAXIES_SCREEN) {
             popUpTo(Screens.LAUNCHER_SCREEN) { inclusive = true }
         }
     }
