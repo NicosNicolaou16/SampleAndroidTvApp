@@ -4,14 +4,14 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.nicos.sampleandroidtvapp.room_database.type_converter.ConverterPosition
-import com.nicos.sampleandroidtvapp.room_database.ships.PositionDao
-import com.nicos.sampleandroidtvapp.room_database.ships.PositionModel
-import com.nicos.sampleandroidtvapp.room_database.ships.ShipsDao
-import com.nicos.sampleandroidtvapp.room_database.ships.ShipsModel
+import com.nicos.sampleandroidtvapp.room_database.galaxies.PositionDao
+import com.nicos.sampleandroidtvapp.room_database.galaxies.PositionModel
+import com.nicos.sampleandroidtvapp.room_database.galaxies.ShipsDao
+import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
 import javax.inject.Inject
 
 @Database(
-    entities = [ShipsModel::class, PositionModel::class],
+    entities = [GalaxiesModel::class, PositionModel::class],
     version = 1,
     exportSchema = false
 )

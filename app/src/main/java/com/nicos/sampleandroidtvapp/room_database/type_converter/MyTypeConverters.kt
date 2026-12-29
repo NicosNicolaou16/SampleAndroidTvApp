@@ -3,7 +3,7 @@ package com.nicos.sampleandroidtvapp.room_database.type_converter
 import androidx.room.TypeConverter
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import com.nicos.sampleandroidtvapp.room_database.ships.PositionModel
+import com.nicos.sampleandroidtvapp.room_database.galaxies.PositionModel
 
 class ConverterPosition {
 

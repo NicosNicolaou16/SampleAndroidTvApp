@@ -105,10 +105,10 @@ private fun ListOfShips(
                 selectedItemListener = { selectedShipDataValue ->
                     Toast.makeText(
                         context,
-                        selectedShipDataValue.shipsModel.ship_name.toString(),
+                        selectedShipDataValue.galaxiesModel.ship_name.toString(),
                         Toast.LENGTH_SHORT
                     ).show()
-                    navController.navigate(SHIP_DETAILS_SCREEN + "/${selectedShipDataValue.shipsModel.ship_id}")
+                    navController.navigate(SHIP_DETAILS_SCREEN + "/${selectedShipDataValue.galaxiesModel.ship_id}")
                 }, focusListener = { column, row ->
                     isSelectIndexes = Pair(column, row)
                 })
@@ -188,7 +188,7 @@ fun ShipItemCard(
         ) {
             AsyncImage(
                 model = ImageRequest.Builder(context = context).apply {
-                    data(shipsInnerListDataModel.shipsModel.image)
+                    data(shipsInnerListDataModel.galaxiesModel.image)
                     scale(Scale.FIT)
                     placeholder(getProgressDrawable(context))
                     error(R.drawable.ic_baseline_image_24)
@@ -205,7 +205,7 @@ fun ShipItemCard(
                 modifier = Modifier.padding(bottom = 50.dp)
             ) {
                 Text(
-                    shipsInnerListDataModel.shipsModel.ship_name.toString(),
+                    shipsInnerListDataModel.galaxiesModel.ship_name.toString(),
                     style = TextStyle(
                         fontSize = 25.sp,
                         textAlign = TextAlign.Center,
@@ -214,7 +214,7 @@ fun ShipItemCard(
                     color = Color.Green,
                 )
                 Text(
-                    shipsInnerListDataModel.shipsModel.ship_type.toString(),
+                    shipsInnerListDataModel.galaxiesModel.ship_type.toString(),
                     style = TextStyle(
                         fontSize = 25.sp,
                         textAlign = TextAlign.Center,

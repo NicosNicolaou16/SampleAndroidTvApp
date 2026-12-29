@@ -1,6 +1,6 @@
 package com.nicos.sampleandroidtvapp.di.network
 
-import com.nicos.sampleandroidtvapp.domain.remote.galaxies_service.ShipService
+import com.nicos.sampleandroidtvapp.domain.remote.galaxies_service.GalaxiesService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -11,13 +11,13 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object ShipsModules {
-    private const val BASE_URL = "https://api.spacexdata.com"
+object GalaxiesModules {
+    private const val BASE_URL = "https://raw.githubusercontent.com/"
 
     @Provides
     @Singleton
-    fun getShipsList(retrofit: Retrofit): ShipService {
-        return retrofit.create(ShipService::class.java)
+    fun getGalaxiesList(retrofit: Retrofit): GalaxiesService {
+        return retrofit.create(GalaxiesService::class.java)
     }
 
     @Provides

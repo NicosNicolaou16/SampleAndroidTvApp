@@ -1,4 +1,4 @@
-package com.nicos.sampleandroidtvapp.room_database.ships
+package com.nicos.sampleandroidtvapp.room_database.galaxies
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

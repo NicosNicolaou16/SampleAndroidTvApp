@@ -1,4 +1,4 @@
-package com.nicos.sampleandroidtvapp.room_database.ships
+package com.nicos.sampleandroidtvapp.room_database.galaxies
 
 import androidx.room.Embedded
 import androidx.room.Relation
@@ -13,6 +13,6 @@ data class ShipAndPositionModel(
                 parentColumn = "position_id",
                 entityColumn = "positionId"
         )
-        var shipsModel: ShipsModel
+        var galaxiesModel: GalaxiesModel
 ) {
 }

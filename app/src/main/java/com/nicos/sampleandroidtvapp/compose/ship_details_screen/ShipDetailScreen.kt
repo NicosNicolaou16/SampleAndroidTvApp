@@ -29,7 +29,7 @@ import coil.request.CachePolicy
 import coil.request.ImageRequest
 import coil.size.Scale
 import com.nicos.sampleandroidtvapp.R
-import com.nicos.sampleandroidtvapp.room_database.ships.ShipsModel
+import com.nicos.sampleandroidtvapp.room_database.galaxies.GalaxiesModel
 import com.nicos.sampleandroidtvapp.compose.generic_compose_views.ShowDialog
 import com.nicos.sampleandroidtvapp.compose.generic_compose_views.StartDefaultLoader
 import com.nicos.sampleandroidtvapp.utils.extensions.getProgressDrawable
@@ -60,7 +60,7 @@ internal fun ShipDetailsScreen(
 
 @Composable
 private fun ShipDetailsView(
-    shipData: ShipsModel,
+    shipData: GalaxiesModel,
     paddingValues: PaddingValues
 ) {
     val context = LocalContext.current
